@@ -6,7 +6,7 @@ import { MongoClient } from "mongodb";
 const client = new MongoClient(process.env.MONGODB_URI);
 const db = client.db(process.env.DB_NAME || "fixmate");
 
-const productionURL = "https://fix-mate-client-pi13.vercel.app";
+const productionURL = "https://fix-mate-client-rvic.vercel.app";
 
 export const auth = betterAuth({
   database: mongodbAdapter(db),
@@ -57,3 +57,4 @@ export const auth = betterAuth({
     }),
   ],
 });
+
