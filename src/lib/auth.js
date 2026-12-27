@@ -6,20 +6,14 @@ import { MongoClient } from "mongodb";
 const client = new MongoClient(process.env.MONGODB_URI);
 const db = client.db(process.env.DB_NAME || "fixmate");
 
-const productionURL = "https://fix-mate-client-rvic.vercel.app";
-
 export const auth = betterAuth({
   database: mongodbAdapter(db),
 
-  baseURL:
-    process.env.NODE_ENV === "production"
-      ? productionURL
-      : "http://localhost:3000",
+  baseURL: process.env.BETTER_AUTH_URL,
 
   secret: process.env.BETTER_AUTH_SECRET,
 
   trustedOrigins: [
-    productionURL,
     "http://localhost:3000",
     "http://127.0.0.1:3000",
   ],
@@ -57,4 +51,3 @@ export const auth = betterAuth({
     }),
   ],
 });
-
