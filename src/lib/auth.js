@@ -9,11 +9,13 @@ const db = client.db(process.env.DB_NAME || "fixmate");
 export const auth = betterAuth({
   database: mongodbAdapter(db),
 
-  baseURL: process.env.BETTER_AUTH_URL,
+  baseURL: "https://fix-mate-client-rvic.vercel.app",
 
   secret: process.env.BETTER_AUTH_SECRET,
 
   trustedOrigins: [
+    "https://fix-mate-client-rvic.vercel.app",
+    "https://fix-mate-client-*.vercel.app",
     "http://localhost:3000",
     "http://127.0.0.1:3000",
   ],
