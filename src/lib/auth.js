@@ -1,4 +1,4 @@
-﻿import { betterAuth } from "better-auth";
+import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { jwt } from "better-auth/plugins";
 import { MongoClient } from "mongodb";
@@ -7,16 +7,16 @@ const client = new MongoClient(process.env.MONGODB_URI);
 const db = client.db(process.env.DB_NAME || "fixmate");
 
 export const auth = betterAuth({
-  database: mongodbAdapter(db),
+  database: mongodbAdapter(db, { client }),
 
   baseURL: process.env.BETTER_AUTH_URL,
   secret: process.env.BETTER_AUTH_SECRET,
 
   trustedOrigins: [
-  process.env.BETTER_AUTH_URL,
-  "http://localhost:3000",
-  "http://127.0.0.1:3000",
-].filter(Boolean),
+    process.env.BETTER_AUTH_URL,
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+  ].filter(Boolean),
 
   emailAndPassword: {
     enabled: true,
