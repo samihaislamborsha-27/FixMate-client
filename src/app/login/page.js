@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -30,7 +30,7 @@ export default function LoginPage() {
       if (data) {
         toast.success("Welcome back to FixMate!");
         const role = data.user?.role || "customer";
-        router.push(role === "admin" ? "/admin" : role === "technician" ? "/technician" : "/dashboard");
+        window.location.href = role === "admin" ? "/admin" : role === "technician" ? "/technician" : "/dashboard";
       }
     } catch (error) {
       toast.error(error.message || "Something went wrong.");
@@ -54,7 +54,7 @@ export default function LoginPage() {
 
       <section className="flex flex-1 items-center justify-center px-5 py-12">
         <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-7 shadow-xl shadow-slate-200/60 sm:p-10">
-          <Link href="/" className="text-sm font-semibold text-blue-700 hover:text-blue-900">← Back to home</Link>
+          <Link href="/" className="text-sm font-semibold text-blue-700 hover:text-blue-900">? Back to home</Link>
 
           <div className="mt-10 text-center">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-blue-700"><Wrench size={30} /></div>
@@ -90,4 +90,5 @@ export default function LoginPage() {
     </main>
   );
 }
+
 
