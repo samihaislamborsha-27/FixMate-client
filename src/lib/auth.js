@@ -6,17 +6,23 @@ import { MongoClient } from "mongodb";
 const client = new MongoClient(process.env.MONGODB_URI);
 const db = client.db(process.env.DB_NAME || "fixmate");
 
+const productionURL = "https://fix-mate-client-pi13.vercel.app";
+
 export const auth = betterAuth({
   database: mongodbAdapter(db),
 
-  baseURL: process.env.BETTER_AUTH_URL,
+  baseURL:
+    process.env.NODE_ENV === "production"
+      ? productionURL
+      : "http://localhost:3000",
+
   secret: process.env.BETTER_AUTH_SECRET,
 
   trustedOrigins: [
-    process.env.BETTER_AUTH_URL,
+    productionURL,
     "http://localhost:3000",
     "http://127.0.0.1:3000",
-  ].filter(Boolean),
+  ],
 
   emailAndPassword: {
     enabled: true,
@@ -32,21 +38,9 @@ export const auth = betterAuth({
         defaultValue: "customer",
         input: true,
       },
-      phone: {
-        type: "string",
-        required: false,
-        input: true,
-      },
-      area: {
-        type: "string",
-        required: false,
-        input: true,
-      },
-      bio: {
-        type: "string",
-        required: false,
-        input: true,
-      },
+      phone: { type: "string", required: false, input: true },
+      area: { type: "string", required: false, input: true },
+      bio: { type: "string", required: false, input: true },
     },
   },
 
@@ -63,4 +57,3 @@ export const auth = betterAuth({
     }),
   ],
 });
-
